@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import type { ImageItem } from '@/features/images/image.types';
 import type { Watermark } from '@/features/watermark/watermark.types';
@@ -26,6 +26,11 @@ export function useImageEditor({ images, watermark }: UseImageEditorProps) {
 
   const [watermarkConfig, setWatermarkConfig] = useState<WatermarkConfig>(DEFAULT_WATERMARK_CONFIG);
 
+  const [savedWatermarkConfig, setSavedWatermarkConfig] =
+    useState<WatermarkConfig>(DEFAULT_WATERMARK_CONFIG);
+
+  const hasAutoOpened = useRef(false);
+
   const editImage = useCallback(
     (imageId: string) => {
       const image = images.find((currentImage) => currentImage.id === imageId);
@@ -45,24 +50,54 @@ export function useImageEditor({ images, watermark }: UseImageEditorProps) {
         name: watermark.name,
       });
 
-      setWatermarkConfig(DEFAULT_WATERMARK_CONFIG);
+      setWatermarkConfig(savedWatermarkConfig);
+
       setIsOpen(true);
     },
-    [images, watermark],
+    [images, savedWatermarkConfig, watermark],
   );
 
+  useEffect(() => {
+    const canOpenEditor = images.length > 0 && watermark !== null;
+
+    if (!canOpenEditor) {
+      hasAutoOpened.current = false;
+      return;
+    }
+
+    if (hasAutoOpened.current) {
+      return;
+    }
+
+    hasAutoOpened.current = true;
+
+    if (!isOpen) {
+      editImage(images[0].id);
+    }
+  }, [images, watermark, isOpen, editImage]);
+
   const closeEditor = useCallback(() => {
+    setWatermarkConfig(savedWatermarkConfig);
+
     setIsOpen(false);
     setSelectedImage(null);
     setEditorWatermark(null);
-  }, []);
+  }, [savedWatermarkConfig]);
 
   const updateWatermarkConfig = useCallback((updates: Partial<WatermarkConfig>) => {
-    setWatermarkConfig((current) => ({
-      ...current,
+    setWatermarkConfig((currentConfig) => ({
+      ...currentConfig,
       ...updates,
     }));
   }, []);
+
+  const saveWatermarkConfig = useCallback(() => {
+    setSavedWatermarkConfig({
+      ...watermarkConfig,
+    });
+
+    setIsOpen(false);
+  }, [watermarkConfig]);
 
   return {
     isOpen,
@@ -72,5 +107,6 @@ export function useImageEditor({ images, watermark }: UseImageEditorProps) {
     editImage,
     closeEditor,
     updateWatermarkConfig,
+    saveWatermarkConfig,
   };
 }
