@@ -1,7 +1,10 @@
 import type { ReactNode } from 'react';
 
+import AddCircleRoundedIcon from '@mui/icons-material/AddCircleRounded';
 import { Box, Paper, Stack, Typography } from '@mui/material';
 import { useDropzone, type FileRejection } from 'react-dropzone';
+
+import { designTokens } from '@/styles/designTokens';
 
 interface UploadBoxProps {
   icon: ReactNode;
@@ -43,32 +46,32 @@ export function UploadBox({
   return (
     <Paper
       {...getRootProps()}
-      variant="outlined"
+      elevation={0}
       sx={{
         flex: 1,
-        minHeight: { xs: 180, sm: 220 },
+        minWidth: 0,
+        minHeight: { xs: 205, sm: 220 },
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        borderStyle: 'dashed',
-        borderWidth: 2,
+        overflow: 'hidden',
+        borderRadius: designTokens.radius.card,
+        border: '1.5px dashed #B990FF',
+        background: 'linear-gradient(135deg, rgba(246,239,255,0.94), rgba(235,222,255,0.78))',
         cursor: 'pointer',
-        transition: 'all 0.2s ease',
-
+        transition: 'transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease',
         ...(isDragActive && {
-          borderColor: 'primary.main',
-          backgroundColor: 'action.hover',
+          borderColor: designTokens.colors.purple,
+          background: 'linear-gradient(135deg, #EFE2FF, #E4D2FF)',
+          transform: 'translateY(-2px)',
         }),
-
-        ...(isDragReject && {
-          borderColor: 'error.main',
-          backgroundColor: 'error.50',
-        }),
-
+        ...(isDragReject && { borderColor: '#E44862', background: '#FFF1F3' }),
         '&:hover': {
-          borderColor: 'primary.main',
-          backgroundColor: 'action.hover',
+          borderColor: designTokens.colors.purple,
+          boxShadow: '0 10px 28px rgba(117,64,232,0.12)',
+          transform: 'translateY(-2px)',
         },
+        '&:focus-visible': { outline: '3px solid rgba(117,64,232,0.25)', outlineOffset: 3 },
       }}
     >
       <input {...getInputProps()} />
@@ -76,72 +79,37 @@ export function UploadBox({
       {hasPreview ? (
         <Stack
           spacing={1}
-          sx={{
-            p: 2,
-            width: '100%',
-            height: '100%',
-            alignItems: 'center',
-            justifyContent: 'center',
-            textAlign: 'center',
-            pointerEvents: 'none',
-          }}
+          sx={{ p: 2.5, width: '100%', height: '100%', alignItems: 'center', justifyContent: 'center', textAlign: 'center', pointerEvents: 'none' }}
         >
           <Box
             component="img"
             src={previewUrl}
             alt={previewName ?? title}
-            sx={{
-              maxWidth: '100%',
-              maxHeight: 140,
-              objectFit: 'contain',
-            }}
+            sx={{ maxWidth: '100%', maxHeight: 125, objectFit: 'contain', filter: 'drop-shadow(0 5px 8px rgba(68,45,103,0.12))' }}
           />
-
-          <Typography
-            variant="body2"
-            noWrap
-            sx={{
-              maxWidth: '100%',
-            }}
-          >
+          <Typography noWrap sx={{ maxWidth: '100%', fontSize: 13, fontWeight: 750, color: designTokens.colors.ink }}>
             {previewName}
           </Typography>
-
-          <Typography variant="caption" color="text.secondary">
+          <Typography sx={{ fontSize: 12, color: designTokens.colors.muted }}>
             Кликни или плъзни нов файл за замяна
           </Typography>
+          <Box sx={{ px: 1.5, py: 0.45, borderRadius: designTokens.radius.pill, background: '#E7D9FF', color: designTokens.colors.purpleDark, fontSize: 11, fontWeight: 700 }}>
+            PNG, JPG, WebP до 20MB
+          </Box>
         </Stack>
       ) : (
-        <Stack
-          spacing={1}
-          sx={{
-            p: 3,
-            textAlign: 'center',
-            alignItems: 'center',
-            justifyContent: 'center',
-            pointerEvents: 'none',
-          }}
-        >
-          <Box
-            sx={{
-              color: isDragReject ? 'error.main' : 'primary.main',
-              display: 'flex',
-            }}
-          >
+        <Stack spacing={0.9} sx={{ p: 3, textAlign: 'center', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' }}>
+          <Box sx={{ position: 'relative', display: 'flex', color: isDragReject ? '#E44862' : '#8951ED', '& svg': { fontSize: 48 } }}>
             {icon}
+            <AddCircleRoundedIcon sx={{ position: 'absolute', right: -11, bottom: -3, fontSize: '22px !important', color: '#8C4CEB', background: '#F0E5FF', borderRadius: '50%' }} />
           </Box>
-
-          <Typography variant="h6">
+          <Typography sx={{ mt: 0.3, fontSize: 18, fontWeight: 800, letterSpacing: '-0.35px', color: designTokens.colors.ink }}>
             {isDragReject ? 'Невалиден файл' : isDragActive ? 'Пусни файловете тук' : title}
           </Typography>
-
-          <Typography variant="body2" color="text.secondary">
-            {description}
-          </Typography>
-
-          <Typography variant="caption" color="text.secondary">
+          <Typography sx={{ fontSize: 13, color: designTokens.colors.muted }}>{description}</Typography>
+          <Box sx={{ mt: 0.6, px: 1.6, py: 0.55, borderRadius: designTokens.radius.pill, background: '#E8DCFF', color: designTokens.colors.purpleDark, fontSize: 11, fontWeight: 750 }}>
             {formats}
-          </Typography>
+          </Box>
         </Stack>
       )}
     </Paper>

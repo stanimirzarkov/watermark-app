@@ -11,6 +11,7 @@ export function App() {
         minHeight: '100vh',
         display: 'flex',
         flexDirection: 'column',
+        background: 'linear-gradient(180deg, #FAF8FF 0%, #F7F5FB 100%)',
       }}
     >
       <AppHeader />

@@ -1,6 +1,6 @@
-import DeleteOutlineOutlinedIcon from '@mui/icons-material/DeleteOutlineOutlined';
-import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
-import { Box, IconButton, Paper, Stack, Typography } from '@mui/material';
+import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
+import EditRoundedIcon from '@mui/icons-material/EditRounded';
+import { Box, IconButton, Paper, Stack, Tooltip, Typography } from '@mui/material';
 
 import type { ImageItem } from '@/features/images/image.types';
 
@@ -13,20 +13,29 @@ interface ImageGalleryItemProps {
 export function ImageGalleryItem({ image, onDelete, onEdit }: ImageGalleryItemProps) {
   return (
     <Paper
-      variant="outlined"
+      elevation={0}
       sx={{
         overflow: 'hidden',
-        position: 'relative',
+        borderRadius: '17px',
+        border: '1px solid #E8E0F5',
+        background: 'rgba(255,255,255,0.82)',
+        transition: 'transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease',
+        '&:hover': {
+          transform: 'translateY(-3px)',
+          borderColor: '#D0BDF7',
+          boxShadow: '0 10px 24px rgba(91,61,155,0.11)',
+        },
       }}
     >
       <Box
         sx={{
-          width: '100%',
-          height: 220,
+          height: 190,
+          p: 1,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           overflow: 'hidden',
+          background: 'linear-gradient(145deg, #F3EFFB, #FBFAFE)',
         }}
       >
         <Box
@@ -40,47 +49,51 @@ export function ImageGalleryItem({ image, onDelete, onEdit }: ImageGalleryItemPr
             width: 'auto',
             height: 'auto',
             objectFit: 'contain',
+            borderRadius: '8px',
           }}
         />
       </Box>
-
       <Stack
         direction="row"
+        spacing={0.5}
         sx={{
-          p: 1,
-          gap: 1,
-          alignItems: 'center',
+          minHeight: 49,
+          px: 1.1,
+          py: 0.5,
           justifyContent: 'space-between',
+          background: 'linear-gradient(145deg, rgba(255,255,255,0.92), rgba(250,247,255,0.88))',
+          alignItems: 'center',
+          borderTop: '1px solid #E8E0F5',
         }}
       >
         <Typography
-          variant="caption"
-          noWrap
           title={image.name}
-          sx={{
-            minWidth: 0,
-          }}
+          noWrap
+          sx={{ minWidth: 0, fontSize: 11, fontWeight: 650, color: '#48415F' }}
         >
           {image.name}
         </Typography>
-
-        <Stack direction="row" spacing={0.5}>
-          <IconButton
-            size="small"
-            aria-label={`Edit ${image.name}`}
-            onClick={() => onEdit(image.id)}
-          >
-            <EditOutlinedIcon fontSize="small" />
-          </IconButton>
-
-          <IconButton
-            size="small"
-            color="error"
-            aria-label={`Delete ${image.name}`}
-            onClick={() => onDelete(image.id)}
-          >
-            <DeleteOutlineOutlinedIcon fontSize="small" />
-          </IconButton>
+        <Stack direction="row" spacing={0.1} flexShrink={0}>
+          <Tooltip title="Редактирай">
+            <IconButton
+              size="small"
+              aria-label={`Редактирай ${image.name}`}
+              onClick={() => onEdit(image.id)}
+              sx={{ color: '#6840C9', '&:hover': { background: '#F0E8FF' } }}
+            >
+              <EditRoundedIcon sx={{ fontSize: 18 }} />
+            </IconButton>
+          </Tooltip>
+          <Tooltip title="Изтрий">
+            <IconButton
+              size="small"
+              aria-label={`Изтрий ${image.name}`}
+              onClick={() => onDelete(image.id)}
+              sx={{ color: '#E44862', '&:hover': { background: '#FFF0F3' } }}
+            >
+              <DeleteOutlineRoundedIcon sx={{ fontSize: 18 }} />
+            </IconButton>
+          </Tooltip>
         </Stack>
       </Stack>
     </Paper>

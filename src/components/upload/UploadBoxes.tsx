@@ -1,7 +1,7 @@
 import type { FileRejection } from 'react-dropzone';
 
-import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined';
-import TextFieldsOutlinedIcon from '@mui/icons-material/TextFieldsOutlined';
+import AddPhotoAlternateRoundedIcon from '@mui/icons-material/AddPhotoAlternateRounded';
+import LayersRoundedIcon from '@mui/icons-material/LayersRounded';
 import { Stack } from '@mui/material';
 
 import { UploadBox } from './UploadBox';
@@ -33,16 +33,13 @@ export function UploadBoxes({
 }: UploadBoxesProps) {
   const handleWatermarkSelected = (files: File[]) => {
     const [file] = files;
-
-    if (file) {
-      onWatermarkSelected(file);
-    }
+    if (file) onWatermarkSelected(file);
   };
 
   return (
-    <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} sx={{ flex: 1 }}>
+    <Stack direction={{ xs: 'column', md: 'row' }} spacing={2.5} sx={{ width: '100%' }}>
       <UploadBox
-        icon={<ImageOutlinedIcon sx={{ fontSize: 48 }} />}
+        icon={<AddPhotoAlternateRoundedIcon />}
         title="Добави изображения"
         description="Кликни или плъзни изображения тук"
         formats="JPG, PNG, WebP до 20MB"
@@ -52,9 +49,8 @@ export function UploadBoxes({
         onFilesSelected={onImagesSelected}
         onFilesRejected={onImagesRejected}
       />
-
       <UploadBox
-        icon={<TextFieldsOutlinedIcon sx={{ fontSize: 48 }} />}
+        icon={<LayersRoundedIcon />}
         title="Добави воден знак"
         description="Кликни или плъзни изображение тук"
         formats="PNG, JPG, WebP до 20MB"
