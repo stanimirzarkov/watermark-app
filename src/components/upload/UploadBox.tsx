@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 
-import AddCircleRoundedIcon from '@mui/icons-material/AddCircleRounded';
-import { Box, Paper, Stack, Typography } from '@mui/material';
+import { Box, Paper, Typography } from '@mui/material';
 import { useDropzone, type FileRejection } from 'react-dropzone';
 
 import { designTokens } from '@/styles/designTokens';
@@ -52,6 +51,7 @@ export function UploadBox({
         minWidth: 0,
         minHeight: { xs: 205, sm: 220 },
         display: 'flex',
+        flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
         overflow: 'hidden',
@@ -77,40 +77,103 @@ export function UploadBox({
       <input {...getInputProps()} />
 
       {hasPreview ? (
-        <Stack
-          spacing={1}
-          sx={{ p: 2.5, width: '100%', height: '100%', alignItems: 'center', justifyContent: 'center', textAlign: 'center', pointerEvents: 'none' }}
+        <Box
+          sx={{
+            letterSpacing: '1px',
+            p: 2.5,
+            width: '100%',
+            height: '100%',
+            alignItems: 'center',
+            justifyContent: 'center',
+            textAlign: 'center',
+            pointerEvents: 'none',
+          }}
         >
           <Box
             component="img"
             src={previewUrl}
             alt={previewName ?? title}
-            sx={{ maxWidth: '100%', maxHeight: 125, objectFit: 'contain', filter: 'drop-shadow(0 5px 8px rgba(68,45,103,0.12))' }}
+            sx={{
+              maxWidth: '100%',
+              maxHeight: 125,
+              objectFit: 'contain',
+              filter: 'drop-shadow(0 5px 8px rgba(68,45,103,0.12))',
+            }}
           />
-          <Typography noWrap sx={{ maxWidth: '100%', fontSize: 13, fontWeight: 750, color: designTokens.colors.ink }}>
+          <Typography
+            noWrap
+            sx={{ maxWidth: '100%', fontSize: 13, fontWeight: 750, color: designTokens.colors.ink }}
+          >
             {previewName}
           </Typography>
           <Typography sx={{ fontSize: 12, color: designTokens.colors.muted }}>
             Кликни или плъзни нов файл за замяна
           </Typography>
-          <Box sx={{ px: 1.5, py: 0.45, borderRadius: designTokens.radius.pill, background: '#E7D9FF', color: designTokens.colors.purpleDark, fontSize: 11, fontWeight: 700 }}>
+          <Box
+            sx={{
+              px: 1.5,
+              py: 0.45,
+              borderRadius: designTokens.radius.pill,
+              background: '#E7D9FF',
+              color: designTokens.colors.purpleDark,
+              fontSize: 11,
+              fontWeight: 700,
+            }}
+          >
             PNG, JPG, WebP до 20MB
           </Box>
-        </Stack>
+        </Box>
       ) : (
-        <Stack spacing={0.9} sx={{ p: 3, textAlign: 'center', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' }}>
-          <Box sx={{ position: 'relative', display: 'flex', color: isDragReject ? '#E44862' : '#8951ED', '& svg': { fontSize: 48 } }}>
+        <Box
+          sx={{
+            letterSpacing: '0.9px',
+            p: 3,
+            textAlign: 'center',
+            alignItems: 'center',
+            justifyContent: 'center',
+            pointerEvents: 'none',
+          }}
+        >
+          <Box
+            sx={{
+              position: 'relative',
+              display: 'flex',
+              justifyContent: 'center',
+              color: isDragReject ? '#E44862' : '#8951ED',
+              '& svg': { fontSize: 48 },
+            }}
+          >
             {icon}
-            <AddCircleRoundedIcon sx={{ position: 'absolute', right: -11, bottom: -3, fontSize: '22px !important', color: '#8C4CEB', background: '#F0E5FF', borderRadius: '50%' }} />
           </Box>
-          <Typography sx={{ mt: 0.3, fontSize: 18, fontWeight: 800, letterSpacing: '-0.35px', color: designTokens.colors.ink }}>
+          <Typography
+            sx={{
+              mt: 0.3,
+              fontSize: 18,
+              fontWeight: 800,
+              letterSpacing: '-0.35px',
+              color: designTokens.colors.ink,
+            }}
+          >
             {isDragReject ? 'Невалиден файл' : isDragActive ? 'Пусни файловете тук' : title}
           </Typography>
-          <Typography sx={{ fontSize: 13, color: designTokens.colors.muted }}>{description}</Typography>
-          <Box sx={{ mt: 0.6, px: 1.6, py: 0.55, borderRadius: designTokens.radius.pill, background: '#E8DCFF', color: designTokens.colors.purpleDark, fontSize: 11, fontWeight: 750 }}>
+          <Typography sx={{ fontSize: 13, color: designTokens.colors.muted }}>
+            {description}
+          </Typography>
+          <Box
+            sx={{
+              mt: 0.6,
+              px: 1.6,
+              py: 0.55,
+              borderRadius: designTokens.radius.pill,
+              background: '#E8DCFF',
+              color: designTokens.colors.purpleDark,
+              fontSize: 11,
+              fontWeight: 750,
+            }}
+          >
             {formats}
           </Box>
-        </Stack>
+        </Box>
       )}
     </Paper>
   );

@@ -1,4 +1,4 @@
-import { Box, Slider, Stack, Typography } from '@mui/material';
+import { Box, Slider, Typography } from '@mui/material';
 
 import type { WatermarkConfig } from '@/features/editor/editor.types';
 
@@ -25,25 +25,55 @@ const sliderSx = {
 };
 
 export function EditorControls({ watermarkConfig, onWatermarkConfigChange }: EditorControlsProps) {
-  const handleSizeChange = (_: Event, value: number | number[]) => onWatermarkConfigChange({ widthRatio: Number(value) / 100 });
-  const handleOpacityChange = (_: Event, value: number | number[]) => onWatermarkConfigChange({ opacity: Number(value) / 100 });
+  const handleSizeChange = (_: Event, value: number | number[]) =>
+    onWatermarkConfigChange({ widthRatio: Number(value) / 100 });
+  const handleOpacityChange = (_: Event, value: number | number[]) =>
+    onWatermarkConfigChange({ opacity: Number(value) / 100 });
 
   return (
-    <Stack spacing={3.5} sx={{ p: { xs: 1.5, md: 2.5 } }}>
+    <Box sx={{ p: { xs: 1.5, md: 2.5 }, letterSpacing: '3.5px' }}>
       <Box>
-        <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 0.7 }}>
+        <Box
+          sx={{ mb: 0.7, direction: 'row', justifyContent: 'space-between', alignItems: 'center' }}
+        >
           <Typography sx={{ fontSize: 12, fontWeight: 800, color: '#272044' }}>Размер</Typography>
-          <Typography sx={{ fontSize: 11, fontWeight: 750, color: '#8050D8' }}>{Math.round(watermarkConfig.widthRatio * 100)}%</Typography>
-        </Stack>
-        <Slider value={watermarkConfig.widthRatio * 100} min={10} max={100} step={1} valueLabelDisplay="auto" valueLabelFormat={(value) => `${value}%`} onChange={handleSizeChange} sx={sliderSx} />
+          <Typography sx={{ fontSize: 11, fontWeight: 750, color: '#8050D8' }}>
+            {Math.round(watermarkConfig.widthRatio * 100)}%
+          </Typography>
+        </Box>
+        <Slider
+          value={watermarkConfig.widthRatio * 100}
+          min={10}
+          max={100}
+          step={1}
+          valueLabelDisplay="auto"
+          valueLabelFormat={(value) => `${value}%`}
+          onChange={handleSizeChange}
+          sx={sliderSx}
+        />
       </Box>
       <Box>
-        <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 0.7 }}>
-          <Typography sx={{ fontSize: 12, fontWeight: 800, color: '#272044' }}>Прозрачност</Typography>
-          <Typography sx={{ fontSize: 11, fontWeight: 750, color: '#8050D8' }}>{Math.round(watermarkConfig.opacity * 100)}%</Typography>
-        </Stack>
-        <Slider value={watermarkConfig.opacity * 100} min={10} max={100} step={1} valueLabelDisplay="auto" valueLabelFormat={(value) => `${value}%`} onChange={handleOpacityChange} sx={sliderSx} />
+        <Box
+          sx={{ mb: 0.7, direction: 'row', justifyContent: 'space-between', alignItems: 'center' }}
+        >
+          <Typography sx={{ fontSize: 12, fontWeight: 800, color: '#272044' }}>
+            Прозрачност
+          </Typography>
+          <Typography sx={{ fontSize: 11, fontWeight: 750, color: '#8050D8' }}>
+            {Math.round(watermarkConfig.opacity * 100)}%
+          </Typography>
+        </Box>
+        <Slider
+          value={watermarkConfig.opacity * 100}
+          min={10}
+          max={100}
+          step={1}
+          valueLabelDisplay="auto"
+          valueLabelFormat={(value) => `${value}%`}
+          onChange={handleOpacityChange}
+          sx={sliderSx}
+        />
       </Box>
-    </Stack>
+    </Box>
   );
 }

@@ -1,6 +1,6 @@
 import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
 import EditRoundedIcon from '@mui/icons-material/EditRounded';
-import { Box, IconButton, Paper, Stack, Tooltip, Typography } from '@mui/material';
+import { Box, IconButton, Paper, Tooltip, Typography } from '@mui/material';
 
 import type { ImageItem } from '@/features/images/image.types';
 
@@ -53,10 +53,10 @@ export function ImageGalleryItem({ image, onDelete, onEdit }: ImageGalleryItemPr
           }}
         />
       </Box>
-      <Stack
-        direction="row"
-        spacing={0.5}
+      <Box
         sx={{
+          flexDirection: 'row',
+          letterSpacing: '0.5px',
           minHeight: 49,
           px: 1.1,
           py: 0.5,
@@ -73,7 +73,13 @@ export function ImageGalleryItem({ image, onDelete, onEdit }: ImageGalleryItemPr
         >
           {image.name}
         </Typography>
-        <Stack direction="row" spacing={0.1} flexShrink={0}>
+        <Box
+          sx={{
+            flexDirection: 'row',
+            letterSpacing: '0.1px',
+            flexShrink: 0,
+          }}
+        >
           <Tooltip title="Редактирай">
             <IconButton
               size="small"
@@ -94,8 +100,8 @@ export function ImageGalleryItem({ image, onDelete, onEdit }: ImageGalleryItemPr
               <DeleteOutlineRoundedIcon sx={{ fontSize: 18 }} />
             </IconButton>
           </Tooltip>
-        </Stack>
-      </Stack>
+        </Box>
+      </Box>
     </Paper>
   );
 }

@@ -1,6 +1,6 @@
 import CollectionsRoundedIcon from '@mui/icons-material/CollectionsRounded';
 import DeleteSweepOutlinedIcon from '@mui/icons-material/DeleteSweepOutlined';
-import { Box, Button, Paper, Stack, Typography } from '@mui/material';
+import { Box, Button, Paper, Typography } from '@mui/material';
 
 import type { ImageItem } from '@/features/images/image.types';
 import { designTokens } from '@/styles/designTokens';
@@ -39,13 +39,25 @@ export function ImageGallery({
         backdropFilter: 'blur(18px)',
       }}
     >
-      <Stack
-        direction={{ xs: 'column', sm: 'row' }}
-        alignItems={{ xs: 'stretch', sm: 'center' }}
-        spacing={1.5}
-        sx={{ mb: 2.5, justifyContent: 'space-between' }}
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: 'row',
+          // alignItems: { xs: 'stretch', sm: 'center' },
+          gap: 1.5,
+          mb: 2.5,
+          justifyContent: 'space-between',
+        }}
       >
-        <Stack direction="row" alignItems="center" spacing={1.2}>
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: 'row',
+            alignItems: 'center',
+            letterSpacing: '1.2px',
+            gap: 1.5,
+          }}
+        >
           <CollectionsRoundedIcon sx={{ color: designTokens.colors.purple, fontSize: 27 }} />
           <Typography
             component="h2"
@@ -74,38 +86,44 @@ export function ImageGallery({
           >
             {images.length}
           </Box>
-        </Stack>
+        </Box>
 
         <Button
           onClick={handleDeleteAll}
           disabled={!images.length}
-          startIcon={<DeleteSweepOutlinedIcon />}
+          startIcon={<DeleteSweepOutlinedIcon sx={{ fontSize: { xs: 24 } }} />}
           sx={{
             alignSelf: { xs: 'flex-start', sm: 'center' },
-            px: 2,
+            px: { xs: 1.2, sm: 2 },
             py: 0.9,
             minHeight: 42,
+            minWidth: { xs: 42, sm: 'auto' },
             borderRadius: designTokens.radius.pill,
-            border: '1px solid #FF9AA9',
-            background: 'rgba(255,246,248,0.9)',
             color: '#D93652',
             fontSize: 12,
             fontWeight: 800,
             textTransform: 'none',
-            '&:hover': { borderColor: '#F06B82', background: '#FFECEF' },
+            '& .MuiButton-startIcon': {
+              mr: { xs: 0, sm: 1 },
+            },
+            '&:hover': { textDecoration: 'underline' },
             '&.Mui-disabled': { borderColor: '#E9E3EF', color: '#BEB7C9' },
           }}
         >
-          Изчисти всички
+          <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>
+            Изчисти всички
+          </Box>
         </Button>
-      </Stack>
+      </Box>
 
       {images.length === 0 ? (
-        <Stack
-          alignItems="center"
-          justifyContent="center"
-          spacing={0.6}
+        <Box
           sx={{
+            justifyContent: 'center',
+            alignItems: 'center',
+            display: 'flex',
+            flexDirection: 'column',
+            letterSpacing: '0.6px',
             minHeight: 180,
             textAlign: 'center',
             borderRadius: '18px',
@@ -133,7 +151,7 @@ export function ImageGallery({
           <Typography sx={{ fontSize: 12, color: designTokens.colors.muted }}>
             Добави изображения от полето по-горе.
           </Typography>
-        </Stack>
+        </Box>
       ) : (
         <Box
           sx={{

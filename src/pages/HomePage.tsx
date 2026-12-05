@@ -1,4 +1,4 @@
-import { Box, Stack } from '@mui/material';
+import { Box } from '@mui/material';
 
 import { ImageEditorModal } from '@/components/editor/ImageEditorModal';
 import { ImageGallery } from '@/components/editor/ImageGallery';
@@ -34,7 +34,11 @@ export function HomePage() {
         pb: 4,
       }}
     >
-      <Stack spacing={{ xs: 3, md: 3.5 }}>
+      <Box
+        sx={{
+          letterSpacing: { xs: 3, md: 3.5 },
+        }}
+      >
         <UploadBoxes
           onImagesSelected={addImages}
           onImagesRejected={handleRejectedFiles}
@@ -49,7 +53,7 @@ export function HomePage() {
           onEditImage={editImage}
           onDeleteAll={deleteAll}
         />
-      </Stack>
+      </Box>
 
       <ImageEditorModal
         open={isOpen}

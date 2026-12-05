@@ -2,7 +2,7 @@ import type { FileRejection } from 'react-dropzone';
 
 import AddPhotoAlternateRoundedIcon from '@mui/icons-material/AddPhotoAlternateRounded';
 import LayersRoundedIcon from '@mui/icons-material/LayersRounded';
-import { Stack } from '@mui/material';
+import { Box } from '@mui/material';
 
 import { UploadBox } from './UploadBox';
 
@@ -37,7 +37,15 @@ export function UploadBoxes({
   };
 
   return (
-    <Stack direction={{ xs: 'column', md: 'row' }} spacing={2.5} sx={{ width: '100%' }}>
+    <Box
+      sx={{
+        letterSpacing: '2.5px',
+        width: '100%',
+        flexDirection: { xs: 'column', sm: 'row' },
+        gap: { xs: 3, sm: 2.5, md: 3.5 },
+        display: 'flex',
+      }}
+    >
       <UploadBox
         icon={<AddPhotoAlternateRoundedIcon />}
         title="Добави изображения"
@@ -61,6 +69,6 @@ export function UploadBoxes({
         onFilesSelected={handleWatermarkSelected}
         onFilesRejected={onWatermarkRejected}
       />
-    </Stack>
+    </Box>
   );
 }

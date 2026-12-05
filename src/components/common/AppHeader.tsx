@@ -1,6 +1,6 @@
 import AutoAwesomeRoundedIcon from '@mui/icons-material/AutoAwesomeRounded';
 import WaterDropRoundedIcon from '@mui/icons-material/WaterDropRounded';
-import { Box, Container, Stack, Typography } from '@mui/material';
+import { Box, Container, Typography } from '@mui/material';
 
 import { designTokens } from '@/styles/designTokens';
 
@@ -8,8 +8,23 @@ export function AppHeader() {
   return (
     <Box component="header" sx={{ pt: { xs: 2, sm: 2.5 } }}>
       <Container maxWidth="xl">
-        <Stack direction="row" alignItems="center" justifyContent="space-between">
-          <Stack direction="row" alignItems="center" spacing={1.1}>
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+          }}
+        >
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: 'row',
+              alignItems: 'center',
+              letterSpacing: '1.1px',
+              gap: 1.5,
+            }}
+          >
             <Box
               sx={{
                 width: 39,
@@ -24,10 +39,17 @@ export function AppHeader() {
             >
               <WaterDropRoundedIcon sx={{ fontSize: 25 }} />
             </Box>
-            <Typography sx={{ fontSize: 18, fontWeight: 800, letterSpacing: '-0.5px', color: designTokens.colors.ink }}>
+            <Typography
+              sx={{
+                fontSize: 18,
+                fontWeight: 800,
+                letterSpacing: '-0.5px',
+                color: designTokens.colors.ink,
+              }}
+            >
               Watermark App
             </Typography>
-          </Stack>
+          </Box>
           <Box
             sx={{
               width: 38,
@@ -43,7 +65,7 @@ export function AppHeader() {
           >
             <AutoAwesomeRoundedIcon fontSize="small" />
           </Box>
-        </Stack>
+        </Box>
       </Container>
     </Box>
   );
