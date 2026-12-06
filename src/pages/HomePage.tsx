@@ -37,6 +37,9 @@ export function HomePage() {
       <Box
         sx={{
           letterSpacing: { xs: 3, md: 3.5 },
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 4,
         }}
       >
         <UploadBoxes

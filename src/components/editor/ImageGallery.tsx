@@ -43,7 +43,6 @@ export function ImageGallery({
         sx={{
           display: 'flex',
           flexDirection: 'row',
-          // alignItems: { xs: 'stretch', sm: 'center' },
           gap: 1.5,
           mb: 2.5,
           justifyContent: 'space-between',

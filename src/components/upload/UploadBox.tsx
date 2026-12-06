@@ -28,7 +28,7 @@ export function UploadBox({
   accept,
   multiple = false,
   maxSize,
-  maxFiles = 10,
+  maxFiles = 100,
   previewUrl,
   previewName,
   onFilesSelected,

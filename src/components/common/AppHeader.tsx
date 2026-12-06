@@ -1,19 +1,21 @@
 import AutoAwesomeRoundedIcon from '@mui/icons-material/AutoAwesomeRounded';
 import WaterDropRoundedIcon from '@mui/icons-material/WaterDropRounded';
-import { Box, Container, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 
 import { designTokens } from '@/styles/designTokens';
 
 export function AppHeader() {
   return (
-    <Box component="header" sx={{ pt: { xs: 2, sm: 2.5 } }}>
-      <Container maxWidth="xl">
+    <Box component="header" sx={{ maxWidth: '100%', pt: { xs: 2, sm: 2.5 } }}>
+      <Box>
         <Box
           sx={{
             display: 'flex',
             flexDirection: 'row',
             alignItems: 'center',
             justifyContent: 'space-between',
+            maxWidth: '100%',
+            px: { xs: 2, sm: 3, lg: 5 },
           }}
         >
           <Box
@@ -66,7 +68,7 @@ export function AppHeader() {
             <AutoAwesomeRoundedIcon fontSize="small" />
           </Box>
         </Box>
-      </Container>
+      </Box>
     </Box>
   );
 }
