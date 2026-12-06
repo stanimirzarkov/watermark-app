@@ -13,6 +13,7 @@ interface UploadBoxProps {
   accept: Record<string, string[]>;
   multiple?: boolean;
   maxSize?: number;
+  maxFiles?: number;
   previewUrl?: string;
   previewName?: string;
   onFilesSelected: (files: File[]) => void;
@@ -27,6 +28,7 @@ export function UploadBox({
   accept,
   multiple = false,
   maxSize,
+  maxFiles = 10,
   previewUrl,
   previewName,
   onFilesSelected,
@@ -35,6 +37,7 @@ export function UploadBox({
   const { getRootProps, getInputProps, isDragActive, isDragReject } = useDropzone({
     accept,
     multiple,
+    maxFiles,
     maxSize,
     onDrop: onFilesSelected,
     onDropRejected: onFilesRejected,
