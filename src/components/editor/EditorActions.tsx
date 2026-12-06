@@ -7,6 +7,7 @@ interface EditorActionsProps {
   onApply: () => void;
   onApplyAndDownload: () => void;
   onApplyAndDownloadAll: () => void;
+  isLoading?: boolean;
 }
 
 const primaryButtonSx = {
@@ -31,6 +32,7 @@ export function EditorActions({
   onApply,
   onApplyAndDownload,
   onApplyAndDownloadAll,
+  isLoading = false,
 }: EditorActionsProps) {
   return (
     <Box
@@ -57,29 +59,35 @@ export function EditorActions({
         </Button>
       </Tooltip> */}
       <Tooltip title="Приложи водния знак и изтегли текущото изображение">
-        <Button
-          onClick={onApplyAndDownload}
-          startIcon={<DownloadRoundedIcon />}
-          sx={primaryButtonSx}
-        >
-          Приложи и изтегли
-        </Button>
+        <span>
+          <Button
+            onClick={onApplyAndDownload}
+            startIcon={<DownloadRoundedIcon />}
+            disabled={isLoading}
+            sx={primaryButtonSx}
+          >
+            Приложи и изтегли
+          </Button>
+        </span>
       </Tooltip>
       <Tooltip title="Приложи водния знак върху всички изображения и ги изтегли">
-        <Button
-          onClick={onApplyAndDownloadAll}
-          startIcon={<LayersRoundedIcon />}
-          sx={{
-            ...primaryButtonSx,
-            background: 'linear-gradient(105deg, #7136DB 0%, #4F19B9 100%)',
-            '&:hover': {
-              background: 'linear-gradient(105deg, #6029C8 0%, #4212A5 100%)',
-              boxShadow: '0 8px 18px rgba(108,48,208,0.32)',
-            },
-          }}
-        >
-          Приложи и изтегли всички
-        </Button>
+        <span>
+          <Button
+            onClick={onApplyAndDownloadAll}
+            startIcon={<LayersRoundedIcon />}
+            disabled={isLoading}
+            sx={{
+              ...primaryButtonSx,
+              background: 'linear-gradient(105deg, #7136DB 0%, #4F19B9 100%)',
+              '&:hover': {
+                background: 'linear-gradient(105deg, #6029C8 0%, #4212A5 100%)',
+                boxShadow: '0 8px 18px rgba(108,48,208,0.32)',
+              },
+            }}
+          >
+            Приложи и изтегли всички
+          </Button>
+        </span>
       </Tooltip>
     </Box>
   );
